@@ -1,0 +1,2 @@
+# Keep LF line endings on every machine, so the generated-files test passes everywhere
+* text=auto eol=lf
