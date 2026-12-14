@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8085 Number System Converter</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="board">
+
+    <header class="board-header">
+      <div>
+        <h1>8085 Number System Converter</h1>
+        <p class="subtitle">Hex · BCD · ASCII, running the real 8085 program on a simulated trainer kit</p>
+      </div>
+      <div class="power" aria-hidden="true"><span class="led"></span>5V <span class="led"></span>12V</div>
+    </header>
+
+    <div class="layout">
+
+      <!-- ============ LEFT: controls and result ============ -->
+      <div class="column">
+
+        <section class="zone" aria-labelledby="converter-title">
+          <h2 class="tag" id="converter-title">Converter</h2>
+
+          <div class="step">
+            <h3><span class="step-number">1</span> Choose a conversion</h3>
+            <div class="modes" id="modes" role="radiogroup" aria-label="Conversion"></div>
+          </div>
+
+          <div class="step">
+            <h3><span class="step-number">2</span> <label for="input">Type the input</label></h3>
+            <div class="input-row">
+              <div class="input-box">
+                <input id="input" autocomplete="off" spellcheck="false" maxlength="4"
+                       aria-describedby="input-message">
+                <span class="input-suffix" id="input-suffix">H</span>
+              </div>
+              <button class="link-button" id="use-test" type="button"></button>
+            </div>
+            <p class="input-message" id="input-message" aria-live="polite"></p>
+          </div>
+
+          <div class="step">
+            <h3><span class="step-number">3</span> Run it on the 8085</h3>
+            <div class="actions">
+              <button class="go-button" id="run" type="button">Run <kbd>Enter</kbd></button>
+              <button class="plain-button" id="step" type="button">Step <kbd>F10</kbd></button>
+              <button class="plain-button" id="reset" type="button">Reset <kbd>Esc</kbd></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="zone" aria-labelledby="result-title">
+          <h2 class="tag" id="result-title">Result</h2>
+          <div id="result" aria-live="polite"></div>
+        </section>
+
+      </div>
+
+      <!-- ============ RIGHT: the trainer kit ============ -->
+      <div class="column">
+
+        <section class="zone" aria-labelledby="display-title">
+          <h2 class="tag" id="display-title">8-Digit Seven Segment</h2>
+          <div class="seven-seg">
+            <div class="seg-group">
+              <div class="seg-digits" id="seg-data"></div>
+              <span class="seg-label">Data</span>
+            </div>
+            <div class="seg-group">
+              <div class="seg-digits" id="seg-address"></div>
+              <span class="seg-label">Address</span>
+            </div>
+          </div>
+          <p class="hint">Use <b>INC</b> / <b>DEC</b> to look through memory, just like on the kit. While stepping, it shows PC and the opcode there.</p>
+        </section>
+
+        <section class="zone" aria-labelledby="lcd-title">
+          <h2 class="tag" id="lcd-title">LCD 16×2</h2>
+          <div class="lcd" id="lcd" role="status"></div>
+        </section>
+
+        <section class="zone" aria-labelledby="keypad-title">
+          <h2 class="tag" id="keypad-title">Keypad</h2>
+          <div class="keypad" id="keypad"></div>
+          <label class="practice-toggle">
+            <input type="checkbox" id="practice-toggle"> Practice keying in the program
+          </label>
+          <div class="practice-panel" id="practice-panel" hidden>
+            <p class="practice-progress" id="practice-progress"></p>
+            <p class="practice-message" id="practice-message" aria-live="polite"></p>
+            <p class="hint">ADDR → address → DATA → byte → INC. DEC goes back. The bytes are in <code>docs/LISTING.md</code> and in the Debugger.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ============ DEBUGGER: registers and program ============ -->
+    <section class="zone" aria-labelledby="debug-title">
+      <h2 class="tag" id="debug-title">Debugger</h2>
+      <div class="debugger">
+        <div class="debug-side">
+          <p class="debug-status" id="debug-status" aria-live="polite"></p>
+          <h3 class="debug-heading">Registers</h3>
+          <div class="registers" id="registers"></div>
+          <h3 class="debug-heading">Flags</h3>
+          <div class="registers flags" id="flags"></div>
+          <p class="hint">A <span class="changed-sample">highlighted</span> box was changed by the last step.</p>
+        </div>
+        <div class="source" id="source" tabindex="0" aria-label="Program source, current line highlighted"></div>
+      </div>
+    </section>
+
+    <!-- ============ BOTTOM: memory ============ -->
+    <section class="zone" aria-labelledby="memory-title">
+      <h2 class="tag" id="memory-title">Memory 8200H – 820FH</h2>
+      <div class="memory" id="memory"></div>
+      <div class="legend">
+        <span><i class="swatch code"></i>Code byte</span>
+        <span><i class="swatch input"></i>Input</span>
+        <span><i class="swatch result"></i>Result</span>
+        <span><i class="swatch error"></i>Error (FFH)</span>
+        <span><i class="swatch cursor"></i>Shown on display</span>
+      </div>
+    </section>
+
+    <!-- ============ VERIFICATION: proves the program is correct ============ -->
+    <section class="zone" aria-labelledby="verify-title">
+      <h2 class="tag" id="verify-title">Verification</h2>
+      <details class="fold">
+        <summary>Self-tests, the 256-input check and the printable lab report</summary>
+        <p class="verify-intro">Proves the program is correct. Every check runs the real 8085 program.</p>
+        <div class="actions">
+          <button class="plain-button" id="run-tests" type="button">Run self-tests</button>
+          <button class="plain-button" id="run-sweep" type="button">Check all 256 inputs</button>
+          <button class="plain-button" id="print-report" type="button">Print lab report</button>
+        </div>
+        <div id="self-tests" aria-live="polite"></div>
+        <div id="sweeps" aria-live="polite"></div>
+      </details>
+    </section>
+
+    <footer class="board-footer">
+      Every result comes from the real 8085 program (<code>asm/converter.asm</code>) running on a built-in 8085 emulator.
+    </footer>
+  </main>
+
+  <!-- Filled in and shown only when printing the lab report. -->
+  <article class="report" id="report"></article>
+
+  <!-- Load order matters: each file uses the ones above it. -->
+  <script src="js/reference.js"></script>
+  <script src="js/cpu8085.js"></script>
+  <script src="js/assembler.js"></script>
+  <script src="js/program.js"></script>
+  <script src="js/converter.js"></script>
+  <script src="js/debugger.js"></script>
+  <script src="js/verify.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/describe.js"></script>
+  <script src="js/sevenseg.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

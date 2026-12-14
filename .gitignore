@@ -1,0 +1,5 @@
+# Local-only files
+.claude/
+.vercel/
+node_modules/
+*~

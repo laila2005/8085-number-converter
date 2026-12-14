@@ -1,0 +1,10 @@
+{
+  "name": "number-system-converter-8085",
+  "version": "1.0.0",
+  "private": true,
+  "description": "8085 number system converter (Hex/BCD/ASCII) with a web lab app",
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node --test"
+  }
+}
