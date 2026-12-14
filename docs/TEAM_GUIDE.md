@@ -2,6 +2,8 @@
 
 Read this before the TA discussion. It explains what the project does, how every file works, and the questions you are likely to be asked, with answers.
 
+**Live app:** https://8085-number-converter.vercel.app · **Code:** https://github.com/laila2005/8085-number-converter
+
 **Contents**
 1. [The project in one minute](#1-the-project-in-one-minute)
 2. [How to run it](#2-how-to-run-it)

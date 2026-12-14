@@ -149,6 +149,7 @@ The idea is that what you see in the app looks like what you will see on the rea
 > - **Kit practice mode**: a tick box under the keypad (pressing ADDR also turns it on). ADDR → address → DATA → byte → INC, exactly like the kit. Each byte is checked against the program, e.g. "8002H: you typed 00, expected 8F", and there is a progress count out of 217. Logic in `web/js/practice.js`, 7 tests.
 > - **Print lab report**: in the Verification section. It builds a print-only page with a team line, the memory map, self-test results, the sweep summary and the full listing; "Save as PDF" in the print dialog gives the hand-in file.
 > - The Verification section now **folds closed** by default.
+> - **On GitHub (public):** https://github.com/laila2005/8085-number-converter
 > - **Live on Vercel:** https://8085-number-converter.vercel.app (public; redeploy with `vercel deploy --prod --project 8085-number-converter`).
 > - Docs: `docs/TEAM_GUIDE.md` (file tour, algorithms, team split, demo script, Q&A) and `README.md`. 65 tests pass.
 
